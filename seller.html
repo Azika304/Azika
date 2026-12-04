@@ -944,5 +944,53 @@ async function openReviews() {
 }
 boot();
 </script>
+<script id="azika-i18n">
+(function(){
+  const DICT = {
+    "Магазин": "Store", "Чаты": "Chats", "Профиль": "Profile", "Помощь": "Help",
+    "Поиск игры или товара": "Search game or item", "Фильтры": "Filters", "Все": "All",
+    "Популярное": "Popular", "быстрая покупка": "instant buy", "Игры": "Games",
+    "Официальный сервис": "Official Service", "Официальный донат Azika": "Azika Official Top-Up",
+    "Прямое пополнение от магазина · Без посредников · Гарантия 100%": "Direct top-up by Azika · No middlemen · 100% Guarantee",
+    "Ввести код >": "Enter code >", "Поддержка": "Support", "Написать в поддержку": "Contact Support",
+    "Частые вопросы": "FAQ", "Заявки": "Requests", "Продавцы": "Sellers", "Промо": "Promo", "Ещё": "More",
+    "Статистика": "Statistics", "Способы оплаты": "Payment methods", "Управление VPN": "VPN Management",
+    "Выпуск подписок": "Issue Subscriptions", "По ID / @username": "By ID / @username",
+    "Количество": "Quantity", "Срок (дней, 0 = ∞)": "Days (0 = ∞)", "Создать подписки Azika VPN": "Create Azika VPN Subs",
+    "Скопировать подписки": "Copy Subscriptions", "Найти пользователя": "Find User", "Мой ID": "My ID"
+  };
+  let lang = localStorage.getItem("az_lang") || ((window.Telegram?.WebApp?.initDataUnsafe?.user?.language_code || "").startsWith("en") ? "en" : "ru");
+  function applyLang(l) {
+    lang = l;
+    localStorage.setItem("az_lang", l);
+    const btn = document.getElementById("az-lang-toggle");
+    if (btn) btn.textContent = l === "ru" ? "RU" : "EN";
+    if (l === "ru") return;
+    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    let n;
+    while (n = walk.nextNode()) {
+      const t = n.nodeValue.trim();
+      if (DICT[t]) n.nodeValue = n.nodeValue.replace(t, DICT[t]);
+    }
+    document.querySelectorAll("input[placeholder]").forEach(el => {
+      if (DICT[el.placeholder]) el.placeholder = DICT[el.placeholder];
+    });
+  }
+  window.addEventListener("DOMContentLoaded", () => {
+    const b = document.createElement("button");
+    b.id = "az-lang-toggle";
+    b.style.cssText = "position:fixed;top:calc(var(--tg-safe-area-inset-top,0px) + 12px);right:62px;z-index:9999;height:36px;padding:0 10px;border-radius:11px;border:1px solid rgba(255,255,255,.14);background:rgba(20,20,28,.65);backdrop-filter:blur(14px);color:#fff;font-weight:800;font-size:12px;cursor:pointer";
+    b.textContent = lang.toUpperCase();
+    b.onclick = () => {
+      const next = lang === "ru" ? "en" : "ru";
+      if (next === "ru") { localStorage.setItem("az_lang", "ru"); location.reload(); }
+      else applyLang("en");
+    };
+    document.body.appendChild(b);
+    if (lang === "en") setTimeout(() => applyLang("en"), 150);
+    new MutationObserver(() => { if (lang === "en") applyLang("en"); }).observe(document.body, { childList: true, subtree: true });
+  });
+})();
+</script>
 </body>
 </html>
