@@ -187,6 +187,80 @@ input.f:focus,textarea.f:focus{border-color:var(--a1)}textarea.f{resize:none;hei
 /* полноэкранный режим: плотная полоса под системной шапкой Telegram, чтобы прокручиваемый контент не просвечивал под кнопками */
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:calc(var(--tg-safe-area-inset-top,0px) + var(--tg-content-safe-area-inset-top,0px));background:var(--bg);z-index:60;pointer-events:none}
 </style>
+<style id="azika-modern-theme">
+:root {
+  --bg: #09090b !important;
+  --card: rgba(255, 255, 255, 0.045) !important;
+  --card2: rgba(255, 255, 255, 0.08) !important;
+  --solid: #131318 !important;
+  --line: rgba(255, 255, 255, 0.08) !important;
+  --bd: rgba(255, 255, 255, 0.08) !important;
+  --text: #fafafa !important;
+  --fg: #fafafa !important;
+  --muted: #a1a1aa !important;
+  --mu: #a1a1aa !important;
+  --v1: #6366f1 !important;
+  --v2: #4f46e5 !important;
+  --mint: #10b981 !important;
+  --gold: #f59e0b !important;
+  --bad: #ef4444 !important;
+  --tabbg: rgba(15, 15, 20, 0.88) !important;
+  --grad: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+  --glow1: rgba(99, 102, 241, 0.14) !important;
+  --glow2: rgba(16, 185, 129, 0.08) !important;
+  --glow3: transparent !important;
+}
+:root[data-theme=light] {
+  --bg: #f4f4f5 !important;
+  --card: #ffffff !important;
+  --card2: #e4e4e7 !important;
+  --solid: #ffffff !important;
+  --line: rgba(0, 0, 0, 0.08) !important;
+  --bd: rgba(0, 0, 0, 0.08) !important;
+  --text: #09090b !important;
+  --fg: #09090b !important;
+  --muted: #71717a !important;
+  --mu: #71717a !important;
+  --tabbg: rgba(255, 255, 255, 0.92) !important;
+}
+body {
+  background: radial-gradient(600px 380px at 15% -5%, var(--glow1), transparent 70%),
+              radial-gradient(500px 360px at 90% 5%, var(--glow2), transparent 70%),
+              var(--bg) !important;
+  -webkit-font-smoothing: antialiased;
+}
+.card, .box, .tile, .item {
+  border-radius: 16px !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25) !important;
+}
+button, .btn, .f {
+  border-radius: 12px !important;
+  transition: transform 0.15s ease, opacity 0.15s ease !important;
+}
+button:active, .btn:active, .f:active {
+  transform: scale(0.97) !important;
+}
+input, select, textarea {
+  border-radius: 12px !important;
+  border: 1px solid var(--line) !important;
+  background: rgba(255, 255, 255, 0.03) !important;
+}
+</style>
+<script>
+(function(){
+  const _f = window.fetch;
+  window.fetch = function(url, opts){
+    opts = opts || {};
+    if (!opts.signal && typeof AbortController !== "undefined") {
+      const c = new AbortController();
+      setTimeout(() => c.abort(), 7000);
+      opts.signal = c.signal;
+    }
+    return _f(url, opts);
+  };
+})();
+</script>
 </head>
 <body>
 <header>
