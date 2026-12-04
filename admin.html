@@ -175,6 +175,60 @@ input, select, textarea {
   };
 })();
 </script>
+<style id="azika-glass-ui">
+nav, .tabbar, .tabs, .nav, .bottom-bar, [class*="tabbar"], [class*="bottom"] {
+  background: rgba(18, 18, 24, 0.42) !important;
+  backdrop-filter: blur(26px) saturate(180%) !important;
+  -webkit-backdrop-filter: blur(26px) saturate(180%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+}
+:root[data-theme=light] nav, :root[data-theme=light] .tabbar, :root[data-theme=light] .tabs {
+  background: rgba(255, 255, 255, 0.55) !important;
+  border: 1px solid rgba(0, 0, 0, 0.08) !important;
+}
+.az-official-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  margin: 12px 0 14px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.16) 0%, rgba(99, 102, 241, 0.16) 100%);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.12);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.az-official-banner:active { transform: scale(0.98); }
+.az-official-ico {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #10b981, #059669);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 800;
+  font-size: 18px;
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
+}
+.az-official-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 10px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+  margin-bottom: 3px;
+}
+</style>
 </head>
 <body>
 <h1><span class="mav" style="width:36px;height:36px;border-radius:12px">🛠</span> Azika <b>Admin</b><span id="onl" class="onl" title="Сейчас в приложениях">🟢 …</span></h1>
